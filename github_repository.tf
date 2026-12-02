@@ -58,6 +58,7 @@ resource "github_branch_default" "default" {
 }
 
 resource "github_repository_vulnerability_alerts" "main" {
+  count      = var.archived ? 0 : 1
   repository = github_repository.repository.name
   enabled    = var.vulnerability_alerts
 }
