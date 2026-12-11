@@ -40,12 +40,6 @@ variable "has_wiki" {
   description = "Turns on/off the github wiki"
 }
 
-variable "delete_branch_on_merge" {
-  type        = bool
-  default     = false
-  description = "Automatically delete head branch after a pull request is merged."
-}
-
 variable "auto_init" {
   type        = bool
   default     = true
@@ -63,12 +57,6 @@ variable "branch_protection_enabled" {
   type        = bool
   default     = true
   description = "Boolean, setting this to false will disable branch protection"
-}
-
-variable "enforce_admins" {
-  type        = bool
-  default     = true
-  description = "Boolean, setting this to true enforces status checks for repository administrators"
 }
 
 variable "require_ci_pass" {
@@ -90,18 +78,6 @@ variable "require_signed_commits" {
 }
 
 # Pull Request Reviews
-variable "dismiss_stale_reviews" {
-  type        = bool
-  default     = true
-  description = "Dismiss approved reviews automatically when a new commit is pushed. Defaults to true."
-}
-
-variable "require_code_owner_reviews" {
-  type        = bool
-  default     = false
-  description = " Require an approved review in pull requests including files with a designated code owner. Defaults to true"
-}
-
 variable "required_approving_review_count" {
   type        = number
   default     = 1
@@ -114,23 +90,10 @@ variable "developer_team" {
   default     = ""
 }
 
-
-variable "default_branch_name" {
-  type        = string
-  description = "Default branch name and the branch name with protection applied to it"
-  default     = "main"
-}
-
 variable "pages" {
   description = "The repository's GitHub Pages configuration. (Default: {})"
   type        = any
   default     = null
-}
-
-variable "vulnerability_alerts" {
-  description = "Enable security alerts for vulnerable dependencies. Defaults to True"
-  default     = true
-  type        = bool
 }
 
 variable "github_secrets" {
@@ -203,37 +166,6 @@ variable "pr_branch_ruleset_enabled" {
   description = "Whether the PR branch ruleset should be created"
   type        = bool
   default     = false
-}
-
-variable "branch_default" {
-  description = "The default branch name to apply the ruleset to"
-  type        = string
-  default     = "~DEFAULT_BRANCH"
-}
-
-# ===== Bypass Rules =====
-variable "bypass_enabled" {
-  description = "Enable bypass rules"
-  type        = bool
-  default     = false
-}
-
-variable "bypass_actor_id" {
-  description = "ID of the actor that can bypass the ruleset"
-  type        = number
-  default     = 0
-}
-
-variable "bypass_actor_type" {
-  description = "Type of actor that can bypass the ruleset"
-  type        = string
-  default     = "OrganizationAdmin"
-}
-
-variable "bypass_mode" {
-  description = "When the actor can bypass the ruleset (e.g. always, pull_request, etc.)"
-  type        = string
-  default     = "always"
 }
 
 # ===== Branch name to accept or exclude pattern =====
@@ -443,24 +375,6 @@ variable "merge_queue_min_wait" {
 # ===== Require a pull request checks =====
 variable "pr_check_enabled" {
   description = "Enable pull request check requirements"
-  type        = bool
-  default     = true
-}
-
-variable "pr_dismiss_stale" {
-  description = "Dismiss stale reviews when new commits are pushed"
-  type        = bool
-  default     = true
-}
-
-variable "pr_code_owner" {
-  description = "Require code owner approval"
-  type        = bool
-  default     = true
-}
-
-variable "pr_last_push_approval" {
-  description = "Require review approval after the most recent push"
   type        = bool
   default     = true
 }

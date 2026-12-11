@@ -8,11 +8,10 @@ resource "github_repository" "repository" {
   archived               = var.archived
   auto_init              = var.auto_init
   description            = "${var.description}: Managed by opg-org-infra & Terraform"
-  delete_branch_on_merge = var.delete_branch_on_merge
+  delete_branch_on_merge = true
   has_issues             = var.has_issues
   has_projects           = var.has_projects
   has_wiki               = var.has_wiki
-  has_downloads          = false
   homepage_url           = var.homepage_url
   is_template            = var.is_template
   visibility             = var.visibility
@@ -54,13 +53,13 @@ resource "github_repository" "repository" {
 
 resource "github_branch_default" "default" {
   repository = github_repository.repository.name
-  branch     = var.default_branch_name
+  branch     = "main"
 }
 
 resource "github_repository_vulnerability_alerts" "main" {
   count      = var.archived ? 0 : 1
   repository = github_repository.repository.name
-  enabled    = var.vulnerability_alerts
+  enabled    = true
 }
 
 resource "github_repository_custom_property" "business_unit" {
