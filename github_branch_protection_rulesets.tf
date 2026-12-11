@@ -2,8 +2,8 @@ resource "github_branch_protection" "repository_main" {
   count = var.branch_protection_enabled == true ? 1 : 0
 
   repository_id  = github_repository.repository.name
-  pattern        = var.default_branch_name
-  enforce_admins = var.enforce_admins
+  pattern        = "main"
+  enforce_admins = true
 
   required_status_checks {
     strict   = var.require_ci_pass
@@ -11,8 +11,8 @@ resource "github_branch_protection" "repository_main" {
   }
 
   required_pull_request_reviews {
-    dismiss_stale_reviews           = var.dismiss_stale_reviews
-    require_code_owner_reviews      = var.require_code_owner_reviews
+    dismiss_stale_reviews           = true
+    require_code_owner_reviews      = true
     required_approving_review_count = var.required_approving_review_count
   }
 
@@ -30,17 +30,8 @@ resource "github_repository_ruleset" "repository_main" {
 
   conditions {
     ref_name {
-      include = [var.branch_default]
+      include = ["~DEFAULT_BRANCH"]
       exclude = []
-    }
-  }
-
-  dynamic "bypass_actors" {
-    for_each = var.bypass_enabled ? [1] : []
-    content {
-      actor_id    = var.bypass_actor_id
-      actor_type  = var.bypass_actor_type
-      bypass_mode = var.bypass_mode
     }
   }
 
@@ -126,9 +117,9 @@ resource "github_repository_ruleset" "repository_main" {
     dynamic "pull_request" {
       for_each = var.pr_check_enabled ? [1] : []
       content {
-        dismiss_stale_reviews_on_push     = var.pr_dismiss_stale
-        require_code_owner_review         = var.pr_code_owner
-        require_last_push_approval        = var.pr_last_push_approval
+        dismiss_stale_reviews_on_push     = true
+        require_code_owner_review         = true
+        require_last_push_approval        = true
         required_approving_review_count   = var.pr_review_count
         required_review_thread_resolution = var.pr_resolve_threads
       }
@@ -197,7 +188,7 @@ resource "github_repository_ruleset" "repository_all" {
   conditions {
     ref_name {
       include = ["~ALL"]
-      exclude = [var.branch_default]
+      exclude = ["~DEFAULT_BRANCH"]
     }
   }
   rules {

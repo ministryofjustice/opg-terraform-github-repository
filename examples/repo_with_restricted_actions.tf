@@ -6,8 +6,6 @@ module "test_repo" {
     "stoplightio/spectral-action"
   ]
   branch_protection_enabled   = false
-  default_branch_name         = "main"
-  delete_branch_on_merge      = true
   developer_team              = data.github_team.opg.id
   has_issues                  = true
   has_wiki                    = false

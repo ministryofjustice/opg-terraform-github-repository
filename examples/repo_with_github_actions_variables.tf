@@ -3,8 +3,6 @@ module "test_repo" {
   name                      = "opg-example"
   description               = "Example repo including rulesets"
   branch_protection_enabled = false
-  default_branch_name       = "main"
-  delete_branch_on_merge    = true
   developer_team            = data.github_team.opg.id
   github_actions_variables = {
     "EXAMPLE_VAR" = "example_value"

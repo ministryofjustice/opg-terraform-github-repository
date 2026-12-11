@@ -27,12 +27,10 @@ module "test_repo" {
   name                        = "opg-example"
   description                 = "Example repo including rulesets"
   visibility                  = "public"
-  default_branch_name         = "main"
   developer_team              = data.github_team.opg.id
   require_ci_pass             = false
   has_issues                  = true
   has_wiki                    = false
-  delete_branch_on_merge      = true
   branch_protection_enabled   = false
   pr_branch_ruleset_enabled   = true
   main_branch_ruleset_enabled = true
